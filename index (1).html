@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ionara Cibele | Esmalteria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="pe/logo.jpg" alt="Ionara Cibele Esmalteria">
+    </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#agendamento">Agendamento</a>
+        <a href="#precos">Preços</a>
+        <button onclick="abrirLogin()">Comandos</button>
+    </nav>
+
+    <button class="cart-btn" onclick="abrirCarrinho()">
+        🛒 <span id="contadorCarrinho">0</span>
+    </button>
+</header>
+
+<main>
+
+<section id="inicio" class="hero">
+    <div>
+        <span class="mini-titulo">ESMALTERIA</span>
+
+        <h1>Ionara Cibele</h1>
+
+        <p>
+            Cuide das suas unhas com carinho, beleza e estilo.
+        </p>
+
+        <a href="#agendamento" class="btn">
+            Agendar horário
+        </a>
+    </div>
+
+    <img src="pe/logo.jpg" class="hero-logo" alt="Logo Ionara Cibele">
+</section>
+
+
+<section id="agendamento" class="section">
+
+    <h2>Agende seu horário</h2>
+
+    <p class="descricao">
+        Escolha o dia, horário e serviço desejado.
+    </p>
+
+    <div class="agendamento-box">
+
+        <div class="campo">
+            <label>Nome da cliente</label>
+            <input
+                type="text"
+                id="nomeCliente"
+                placeholder="Digite seu nome"
+            >
+        </div>
+
+        <div class="campo">
+            <label>Número de WhatsApp</label>
+            <input
+                type="tel"
+                id="numeroCliente"
+                placeholder="(84) 99999-9999"
+            >
+        </div>
+
+        <div class="campo">
+            <label>Data</label>
+            <input
+                type="date"
+                id="dataAgendamento"
+                onchange="atualizarHorarios()"
+            >
+        </div>
+
+        <div class="campo">
+            <label>Horário</label>
+
+            <select id="horarioAgendamento">
+                <option value="">Escolha um horário</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Serviço desejado</label>
+
+            <select id="servicoAgendamento">
+                <option value="">Escolha o serviço</option>
+                <option value="Manicure">Manicure</option>
+                <option value="Pedicure">Pedicure</option>
+                <option value="Manicure e Pedicure">
+                    Manicure e Pedicure
+                </option>
+            </select>
+        </div>
+
+        <button class="btn btn-agendar" onclick="agendar()">
+            Confirmar agendamento
+        </button>
+
+    </div>
+
+    <div class="aviso">
+        🔴 Dias em vermelho no calendário estão indisponíveis.
+    </div>
+
+</section>
+
+
+<section id="precos" class="section precos-section">
+
+    <h2>Tabela de preços</h2>
+
+    <p class="descricao">
+        Escolha seus serviços e adicione ao carrinho.
+    </p>
+
+    <div class="precos">
+
+        <div class="preco-card">
+            <div class="">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="pe/francesP.jpg" type="image/jpg">
+                    <source media="(max-width: 1000px)" srcset="pe/francesM.jpg" type="image/jpg">
+                    <img src="pe/francesG.jpg" alt="">
+                </picture>
+            </div>
+            <h3>Aplicação</h3>
+            <p>Cuidados completos para suas mãos.</p>
+
+            <strong>R$ 100,00</strong>
+
+            <button
+                onclick="adicionarCarrinho('Aplicação', 100)"
+            >
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+
+        <div class="preco-card">
+            <div class="">
+               <picture>
+                <source media="(max-width: 700px)" srcset="pe/unhasP2.jpg" type="image/jpg">
+                <source media="(max-width: 1000px)" srcset="pe/unhasM2.jpg" type="image/jpg">
+                <img src="pe/unhasG.jpg" alt="">
+               </picture>
+            </div>
+            <h3>manutenção</h3>
+            <p>Manutenção com dedicação a detalhes.</p>
+
+            <strong>R$ 70,00</strong>
+
+            <button
+                onclick="adicionarCarrinho('Manutenção', 70)"
+            >
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+         <div class="preco-card">
+            <div class="">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="pe/unhasrosasP.jpg" type="image/jpg">
+                    <source media="(max-width: 1000px)" srcset="pe/unhasrosasM.jpg" type="image/jpg">
+                    <img src="pe/unhasrosasG.jpg" alt="">
+                </picture>
+            </div>
+            <h3>Banho em gel</h3>
+            <p>Bonito e simples.</p>
+
+            <strong>R$ 60,00</strong>
+
+            <button
+                onclick="adicionarCarrinho('Banho em gel', 60)"
+            >
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="preco-card">
+            <div class="">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="pe/maosjuntasP.jpg" type="image/jpg">
+                    <source media="(max-width: 1000px)" srcset="pe/maosjuntasM.jpg" type="image/jpg">
+                    <img src="pe/maosjuntasG.jpg" alt="">
+                </picture>
+            </div>
+            <h3>Manutenção de banho em gel</h3>
+            <p>Manutenção com cuidado em cada detalhe.</p>
+
+            <strong>R$ 40,00</strong>
+
+            <button
+                onclick="adicionarCarrinho('Manutenção de banho em gel', 40)"
+            >
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+        <div class="preco-card destaque">
+            <div class="">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="pe/unhasP.jpg" type="image/jpg">
+                    <source media="(max-width: 1000px)" srcset="pe/unhasM.jpg" type="image/jpg">
+                    <img src="pe/pes.jpg" alt="">
+                </picture>
+            </div>
+            <h3>Manicure + Pedicure tradicional</h3>
+            <p>Cuide das mãos e dos pés.</p>
+
+            <strong>R$ 30,00</strong>
+
+            <button
+                onclick="adicionarCarrinho('Manicure e Pedicure tradicional', 30)"
+            >
+                Adicionar ao carrinho
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="whatsapp-section">
+
+    <h2>Fale com a Ionara</h2>
+
+    <p>
+        Tire suas dúvidas ou fale sobre seu agendamento.
+    </p>
+
+    <a
+        href="https://wa.me/5584981397063"
+        target="_blank"
+        class="whatsapp"
+    >
+        📱 WhatsApp: (84) 98139-7063
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- CARRINHO -->
+
+<div id="carrinhoModal" class="modal">
+
+    <div class="modal-content">
+
+        <button class="fechar" onclick="fecharCarrinho()">×</button>
+
+        <h2>🛒 Meu carrinho</h2>
+
+        <div id="listaCarrinho"></div>
+
+        <div class="total">
+            Total:
+            <strong id="totalCarrinho">R$ 0,00</strong>
+        </div>
+
+        <button class="btn" onclick="limparCarrinho()">
+            Limpar carrinho
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN DO PAINEL -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-content pequeno">
+
+        <button class="fechar" onclick="fecharLogin()">×</button>
+
+        <h2>🔐 Comandos da Ionara</h2>
+
+        <p>
+            Digite a senha para acessar o painel.
+        </p>
+
+        <input
+            type="password"
+            id="senhaPainel"
+            placeholder="Digite sua senha"
+        >
+
+        <button class="btn" onclick="entrarPainel()">
+            Entrar
+        </button>
+
+        <p id="erroSenha" class="erro"></p>
+
+    </div>
+
+</div>
+
+
+<!-- PAINEL -->
+
+<div id="painelModal" class="modal painel-modal">
+
+    <div class="modal-content painel">
+
+        <button class="fechar" onclick="fecharPainel()">×</button>
+
+        <h2>🌸 Painel de Comandos</h2>
+
+        <p>
+            Controle seus dias, horários e agendamentos.
+        </p>
+
+
+        <div class="painel-grid">
+
+            <!-- FOLGAS -->
+
+            <div class="painel-card">
+
+                <h3>📅 Dias sem trabalhar</h3>
+
+                <p>
+                    Escolha até 4 dias consecutivos.
+                </p>
+
+                <label>Primeiro dia da folga</label>
+
+                <input
+                    type="date"
+                    id="inicioFolga"
+                >
+
+                <label>Último dia da folga</label>
+
+                <input
+                    type="date"
+                    id="fimFolga"
+                >
+
+                <button
+                    class="btn"
+                    onclick="adicionarFolga()"
+                >
+                    Bloquear dias
+                </button>
+
+                <div id="listaFolgas"></div>
+
+            </div>
+
+
+            <!-- BLOQUEAR HORÁRIO -->
+
+            <div class="painel-card">
+
+                <h3>⏰ Bloquear horário</h3>
+
+                <label>Data</label>
+
+                <input
+                    type="date"
+                    id="dataBloqueio"
+                >
+
+                <label>Horário</label>
+
+                <select id="horarioBloqueio">
+
+                    <option value="07:00">07:00</option>
+                    <option value="10:30">10:30</option>
+                    <option value="14:00">14:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="18:00">18:00</option>
+
+                </select>
+
+                <button
+                    class="btn"
+                    onclick="bloquearHorario()"
+                >
+                    Bloquear horário
+                </button>
+
+                <div id="listaBloqueios"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AGENDAMENTOS -->
+
+        <div class="agendamentos-painel">
+
+            <h3>📋 Agendamentos recebidos</h3>
+
+            <div id="listaAgendamentos"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <img src="logo.jpg" alt="Ionara Cibele">
+
+    <p>
+        © 2026 Ionara Cibele Esmalteria
+    </p>
+
+    <a
+        href="https://wa.me/5584981397063"
+        target="_blank"
+    >
+        WhatsApp: 84981397063
+    </a>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
